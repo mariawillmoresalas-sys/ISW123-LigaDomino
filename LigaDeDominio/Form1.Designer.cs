@@ -151,6 +151,7 @@
             cmbFiltro.Name = "cmbFiltro";
             cmbFiltro.Size = new Size(98, 23);
             cmbFiltro.TabIndex = 2;
+            cmbFiltro.SelectedIndexChanged += cmbFiltro_SelectedIndexChanged_1;
             // 
             // btnResumen
             // 
@@ -239,6 +240,7 @@
             Controls.Add(lblInfo);
             Name = "Form1";
             Text = "Liga de Dominó";
+            Load += Form1_Load_1;
             grpRegistrar.ResumeLayout(false);
             grpRegistrar.PerformLayout();
             grpConsultas.ResumeLayout(false);

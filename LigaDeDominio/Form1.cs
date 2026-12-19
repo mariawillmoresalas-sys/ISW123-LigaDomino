@@ -51,23 +51,6 @@ namespace LigaDeDominio
             lblInfo.Text = lista.Count + " jugador(es)";
         }
 
-        // Muestra la lista de jugadores filtrada según el ComboBox
-        private void Form1_Load(object sender, EventArgs e)
-        {
-            foreach (string nombre in filtros.Keys)
-            {
-                cmbFiltro.Items.Add(nombre);
-            }
-            cmbFiltro.SelectedIndex = 0;   // dispara SelectedIndexChanged y muestra "Todos"
-        }
-
-
-        private void cmbFiltro_SelectedIndexChanged(object sender, EventArgs e)
-        {
-            string elegido = cmbFiltro.SelectedItem.ToString();
-            Func<Jugador, bool> filtro = filtros[elegido];          // saco la lambda del diccionario
-            Mostrar(jugadores.Where(filtro).ToList());             // se la paso a Where
-        }
 
 
 
@@ -227,6 +210,23 @@ namespace LigaDeDominio
             double promedio = jugadores.Average(x => x.Puntos);
             int leyendas = jugadores.Count(x => x.Nivel == "Leyenda");
             lblInfo.Text = "Promedio de puntos: " + promedio.ToString("N2") + " · Leyendas: " + leyendas;
+        }
+
+        private void Form1_Load_1(object sender, EventArgs e)
+        {
+            foreach (string nombre in filtros.Keys)
+            {
+                cmbFiltro.Items.Add(nombre);
+            }
+            cmbFiltro.SelectedIndex = 0;
+
+        }
+
+        private void cmbFiltro_SelectedIndexChanged_1(object sender, EventArgs e)
+        {
+            string elegido = cmbFiltro.SelectedItem.ToString();
+            Func<Jugador, bool> filtro = filtros[elegido];          // saco la lambda del diccionario
+            Mostrar(jugadores.Where(filtro).ToList());
         }
     }
 
