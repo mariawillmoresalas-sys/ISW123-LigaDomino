@@ -1,3 +1,6 @@
+using System.DirectoryServices.ActiveDirectory;
+using static System.Runtime.InteropServices.JavaScript.JSType;
+
 namespace LigaDeDominio
 {
     public partial class Form1 : Form
@@ -65,6 +68,11 @@ namespace LigaDeDominio
                     throw new ArgumentException("No puede ganar más partidas de las que jugó.");
                 }
 
+                if (jugadores.Exists(x => x.Nombre.ToLower() == nombre.ToLower()))
+                {
+                    throw new ArgumentException(nombre + " ya está registrado.");
+                }
+
                 // Agrega el jugador a la lista y actualiza la interfaz
                 jugadores.Add(new Jugador { Nombre = nombre, Jugadas = jugadas, Ganadas = ganadas });
                 Mostrar(jugadores);
@@ -82,6 +90,7 @@ namespace LigaDeDominio
             {
                 MessageBox.Show("Error inesperado: " + ex.Message);
             }
+
         }
 
         private void Limpiar()
@@ -166,6 +175,33 @@ namespace LigaDeDominio
                 lstJugadores.Items.Add(par.Key + ": " + par.Value + " jugador(es)");
             }
             lblInfo.Text = porNivel.Count + " nivel(es) distintos";
+        }
+
+        private void btnBuscar_Click(object sender, EventArgs e)
+        {
+
+            string texto = txtBuscar.Text.Trim().ToLower();
+            List<Jugador> encontrados = jugadores.FindAll(x => x.Nombre.ToLower().Contains(texto));
+            Mostrar(encontrados);
+        }
+
+        private void btnTop3_Click(object sender, EventArgs e)
+        {
+
+            List<Jugador> ordenados = jugadores.OrderByDescending(x => x.Puntos).ToList();
+            lstJugadores.Items.Clear();
+            for (int i = 0; i < 3 && i < ordenados.Count; i++)
+            {
+                lstJugadores.Items.Add((i + 1) + ". " + ordenados[i].Nombre + " - " + ordenados[i].Puntos + " pts");
+            }
+            lblInfo.Text = "Los 3 mejores";
+        }
+
+        private void btnPromedio_Click(object sender, EventArgs e)
+        {
+            double promedio = jugadores.Average(x => x.Puntos);
+            int leyendas = jugadores.Count(x => x.Nivel == "Leyenda");
+            lblInfo.Text = "Promedio de puntos: " + promedio.ToString("N2") + " · Leyendas: " + leyendas;
         }
     }
 

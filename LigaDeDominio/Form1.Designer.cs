@@ -141,6 +141,7 @@
             btnBuscar.TabIndex = 1;
             btnBuscar.Text = "Buscar";
             btnBuscar.UseVisualStyleBackColor = true;
+            btnBuscar.Click += btnBuscar_Click;
             // 
             // cmbFiltro
             // 
@@ -199,6 +200,7 @@
             btnTop3.TabIndex = 7;
             btnTop3.Text = "Top 3";
             btnTop3.UseVisualStyleBackColor = true;
+            btnTop3.Click += btnTop3_Click;
             // 
             // btnPromedio
             // 
@@ -208,6 +210,7 @@
             btnPromedio.TabIndex = 8;
             btnPromedio.Text = "Promedio";
             btnPromedio.UseVisualStyleBackColor = true;
+            btnPromedio.Click += btnPromedio_Click;
             // 
             // lstJugadores
             // 
