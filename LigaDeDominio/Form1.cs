@@ -18,6 +18,18 @@ namespace LigaDeDominio
         };
 
 
+        private Dictionary<string, Func<Jugador, bool>> filtros = new Dictionary<string, Func<Jugador, bool>>
+        {
+
+         { "Todos",         x => true },
+         { "Con partidas",  x => x.Jugadas > 0 },
+         { "Más de 50 %",   x => x.Porcentaje > 50 },
+         { "Leyendas",      x => x.Nivel == "Leyenda" },
+         { "Novatos",       x => x.Nivel == "Novato" },
+        };
+
+
+
 
         public Form1()
         {
@@ -38,10 +50,22 @@ namespace LigaDeDominio
             lblInfo.Text = lista.Count + " jugador(es)";
         }
 
-        // Evento que se ejecuta al cargar el formulario
+        // Muestra la lista de jugadores filtrada según el ComboBox
         private void Form1_Load(object sender, EventArgs e)
         {
-            Mostrar(jugadores);
+            foreach (string nombre in filtros.Keys)
+            {
+                cmbFiltro.Items.Add(nombre);
+            }
+            cmbFiltro.SelectedIndex = 0;   // dispara SelectedIndexChanged y muestra "Todos"
+        }
+
+
+        private void cmbFiltro_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            string elegido = cmbFiltro.SelectedItem.ToString();
+            Func<Jugador, bool> filtro = filtros[elegido];          // saco la lambda del diccionario
+            Mostrar(jugadores.Where(filtro).ToList());             // se la paso a Where
         }
 
 
