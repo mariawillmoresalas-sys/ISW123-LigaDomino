@@ -142,6 +142,31 @@ namespace LigaDeDominio
             }
             lblInfo.Text = "Con los primeros " + i + " jugadores se llega a " + acumulado + " puntos";
         }
+
+        private void btnNiveles_Click(object sender, EventArgs e)
+        {
+
+            Dictionary<string, int> porNivel = new Dictionary<string, int>();
+
+            foreach (Jugador j in jugadores)
+            {
+                if (porNivel.ContainsKey(j.Nivel))
+                {
+                    porNivel[j.Nivel]++;           // ya existe: le sumo 1
+                }
+                else
+                {
+                    porNivel.Add(j.Nivel, 1);       // no existe: lo creo con 1
+                }
+            }
+
+            lstJugadores.Items.Clear();
+            foreach (KeyValuePair<string, int> par in porNivel)
+            {
+                lstJugadores.Items.Add(par.Key + ": " + par.Value + " jugador(es)");
+            }
+            lblInfo.Text = porNivel.Count + " nivel(es) distintos";
+        }
     }
 
 }

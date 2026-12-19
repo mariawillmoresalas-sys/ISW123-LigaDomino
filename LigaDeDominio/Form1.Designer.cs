@@ -189,6 +189,7 @@
             btnNiveles.TabIndex = 6;
             btnNiveles.Text = "Por nivel";
             btnNiveles.UseVisualStyleBackColor = true;
+            btnNiveles.Click += btnNiveles_Click;
             // 
             // btnTop3
             // 
