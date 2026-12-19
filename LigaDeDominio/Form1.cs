@@ -34,6 +34,7 @@ namespace LigaDeDominio
         public Form1()
         {
             InitializeComponent();
+            btnLimpiar.Click += (s, ev) => Limpiar();
         }
 
         // Muestra la lista de jugadores en el ListBox y la cantidad en el Label
