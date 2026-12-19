@@ -96,6 +96,7 @@
             btnAgregar.TabIndex = 3;
             btnAgregar.Text = "Agregar";
             btnAgregar.UseVisualStyleBackColor = true;
+            btnAgregar.Click += btnAgregar_Click;
             // 
             // btnLimpiar
             // 
@@ -207,7 +208,6 @@
             // lstJugadores
             // 
             lstJugadores.FormattingEnabled = true;
-            lstJugadores.ItemHeight = 15;
             lstJugadores.Location = new Point(12, 174);
             lstJugadores.Name = "lstJugadores";
             lstJugadores.Size = new Size(668, 199);

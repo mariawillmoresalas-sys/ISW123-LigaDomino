@@ -2,7 +2,7 @@ namespace LigaDeDominio
 {
     public partial class Form1 : Form
     {
-
+        // Lista de jugadores: se inicializa con algunos datos de ejemplo
         private List<Jugador> jugadores = new List<Jugador>
         {
             new Jugador { Nombre = "Ramón Peña",       Jugadas = 20, Ganadas = 16 },
@@ -21,7 +21,7 @@ namespace LigaDeDominio
             InitializeComponent();
         }
 
-
+        // Muestra la lista de jugadores en el ListBox y la cantidad en el Label
         private void Mostrar(List<Jugador> lista)
         {
 
@@ -35,15 +35,62 @@ namespace LigaDeDominio
             lblInfo.Text = lista.Count + " jugador(es)";
         }
 
-
+        // Evento que se ejecuta al cargar el formulario
         private void Form1_Load(object sender, EventArgs e)
         {
             Mostrar(jugadores);
         }
 
 
+        
+        private void btnAgregar_Click(object sender, EventArgs e)
+        {
 
+            try
+            {
+                string nombre = txtNombre.Text.Trim();
+                int jugadas = int.Parse(txtJugadas.Text);      // puede lanzar FormatException
+                int ganadas = int.Parse(txtGanadas.Text);
 
+                if (nombre == "")
+                {
+                    throw new ArgumentException("Escribe el nombre del jugador.");
+                }
+                if (jugadas < 0 || ganadas < 0)
+                {
+                    throw new ArgumentException("Las partidas no pueden ser negativas.");
+                }
+                if (ganadas > jugadas)
+                {
+                    throw new ArgumentException("No puede ganar más partidas de las que jugó.");
+                }
 
+                // Agrega el jugador a la lista y actualiza la interfaz
+                jugadores.Add(new Jugador { Nombre = nombre, Jugadas = jugadas, Ganadas = ganadas });
+                Mostrar(jugadores);
+                Limpiar();
+            }
+            catch (FormatException)
+            {
+                MessageBox.Show("Jugadas y Ganadas deben ser números enteros.", "Dato inválido");
+            }
+            catch (ArgumentException ex)
+            {
+                MessageBox.Show(ex.Message, "Revisa los datos");
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error inesperado: " + ex.Message);
+            }
+        }
+
+        private void Limpiar()
+        {
+            txtNombre.Clear();
+            txtJugadas.Clear();
+            txtGanadas.Clear();
+            txtNombre.Focus();
+        }
     }
+    
 }
