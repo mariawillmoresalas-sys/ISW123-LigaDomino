@@ -159,6 +159,7 @@
             btnResumen.TabIndex = 3;
             btnResumen.Text = "Resumen";
             btnResumen.UseVisualStyleBackColor = true;
+            btnResumen.Click += btnResumen_Click;
             // 
             // btnCampeon
             // 
@@ -168,6 +169,7 @@
             btnCampeon.TabIndex = 4;
             btnCampeon.Text = "Campeón";
             btnCampeon.UseVisualStyleBackColor = true;
+            btnCampeon.Click += btnCampeon_Click;
             // 
             // btnMeta
             // 
@@ -177,6 +179,7 @@
             btnMeta.TabIndex = 5;
             btnMeta.Text = "Meta 100 pts";
             btnMeta.UseVisualStyleBackColor = true;
+            btnMeta.Click += btnMeta_Click;
             // 
             // btnNiveles
             // 

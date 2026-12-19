@@ -42,7 +42,7 @@ namespace LigaDeDominio
         }
 
 
-        
+
         private void btnAgregar_Click(object sender, EventArgs e)
         {
 
@@ -91,6 +91,57 @@ namespace LigaDeDominio
             txtGanadas.Clear();
             txtNombre.Focus();
         }
+
+        private void btnResumen_Click(object sender, EventArgs e)
+        {
+            int totalJugadas = 0;
+            decimal sumaPorcentajes = 0;
+            int conPartidas = 0;
+
+            foreach (Jugador j in jugadores)
+            {
+                totalJugadas += j.Jugadas;
+                if (j.Jugadas == 0)
+                {
+                    continue;               // salta al siguiente jugador
+                }
+                sumaPorcentajes += j.Porcentaje;
+                conPartidas++;
+            }
+
+            decimal promedio = 0;
+            if (conPartidas > 0)
+            {
+                promedio = sumaPorcentajes / conPartidas;
+            }
+            lblInfo.Text = "Partidas sumadas: " + totalJugadas + " · Promedio de victorias: " + promedio.ToString("N2") + " %";
+        }
+
+        private void btnCampeon_Click(object sender, EventArgs e)
+        {
+            Jugador campeon = jugadores[0];
+            for (int i = 1; i < jugadores.Count; i++)
+            {
+                if (jugadores[i].Puntos > campeon.Puntos)
+                {
+                    campeon = jugadores[i];
+                }
+            }
+            MessageBox.Show("Campeón: " + campeon.Nombre + " con " + campeon.Puntos + " puntos");
+        }
+
+        private void btnMeta_Click(object sender, EventArgs e)
+        {
+
+            int i = 0;
+            int acumulado = 0;
+            while (i < jugadores.Count && acumulado < 100)
+            {
+                acumulado += jugadores[i].Puntos;
+                i++;
+            }
+            lblInfo.Text = "Con los primeros " + i + " jugadores se llega a " + acumulado + " puntos";
+        }
     }
-    
+
 }
